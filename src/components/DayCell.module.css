@@ -1,0 +1,125 @@
+.cell {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  aspect-ratio: 1;
+  cursor: pointer;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 400;
+  color: var(--text-primary);
+  transition: background 0.1s;
+  user-select: none;
+  outline: none;
+}
+
+.cell:hover { background: var(--accent-light); }
+.cell:focus-visible { box-shadow: 0 0 0 2px var(--accent-mid); }
+
+.empty {
+  aspect-ratio: 1;
+  pointer-events: none;
+}
+
+.otherMonth { opacity: 0.3; }
+
+/* Today */
+.today .num {
+  background: var(--text-primary);
+  color: var(--bg-primary);
+  border-radius: 50%;
+  width: 26px;
+  height: 26px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 500;
+}
+
+/* Range: start */
+.rangeStart {
+  background: var(--range-bg);
+  border-radius: 8px 0 0 8px;
+}
+.rangeStart .num {
+  background: var(--accent);
+  color: #fff;
+  border-radius: 50%;
+  width: 28px;
+  height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 500;
+  z-index: 2;
+  position: relative;
+}
+
+/* Range: end */
+.rangeEnd {
+  background: var(--range-bg);
+  border-radius: 0 8px 8px 0;
+}
+.rangeEnd .num {
+  background: var(--accent);
+  color: #fff;
+  border-radius: 50%;
+  width: 28px;
+  height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 500;
+  z-index: 2;
+  position: relative;
+}
+
+/* Range: single (start == end) */
+.rangeSingle {
+  background: transparent;
+  border-radius: 8px;
+}
+.rangeSingle .num {
+  background: var(--accent);
+  color: #fff;
+  border-radius: 50%;
+  width: 28px;
+  height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 500;
+}
+
+/* In range */
+.inRange {
+  background: var(--range-bg);
+  border-radius: 0;
+}
+.inRange .num { color: var(--accent); font-weight: 500; }
+
+/* Dots */
+.holidayDot {
+  position: absolute;
+  bottom: 3px;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+.rangeStart .holidayDot,
+.rangeEnd .holidayDot,
+.rangeSingle .holidayDot { background: #fff; }
+
+.noteDot {
+  position: absolute;
+  top: 4px;
+  right: 5px;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--accent-mid);
+}

@@ -1,0 +1,12 @@
+.wrapper {
+  width: 100%;
+  overflow: hidden;
+  border-radius: 16px 16px 0 0;
+  background: var(--bg-secondary);
+}
+
+.canvas {
+  width: 100%;
+  height: auto;
+  display: block;
+}
